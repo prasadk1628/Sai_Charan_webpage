@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import CTAButton from '../components/common/CTAButton'
+import ConsultationTopicGrid from '../components/common/ConsultationTopicGrid'
 import Container from '../components/common/Container'
-import { consultationTopics } from '../data/services'
 
 export default function Services() {
   return (
@@ -37,14 +38,44 @@ export default function Services() {
           <p className="mt-4 max-w-xl leading-7 text-[#A5A5A5]">
             We can start with any of these topics, or begin with what's on your mind.
           </p>
-          <ul className="mt-8 grid gap-px border border-[#303030] bg-[#303030] sm:grid-cols-2 lg:grid-cols-3">
-            {consultationTopics.map((topic) => (
-              <li key={topic.title} className="bg-[#151515] p-6 sm:p-8">
-                <h3 className="text-xl font-semibold text-[#F0EDE8]">{topic.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#A5A5A5]">{topic.description}</p>
+          <div className="mt-8">
+            <ConsultationTopicGrid />
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="consultation-process" className="border-b border-[#303030] py-14 sm:py-20">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+            <div>
+              <h2 id="consultation-process" className="text-3xl font-bold uppercase tracking-tight text-[#F0EDE8] sm:text-4xl">
+                What to expect
+              </h2>
+              <p className="mt-4 max-w-md leading-7 text-[#A5A5A5]">
+                We’ll spend 15 minutes on one question, goal, or situation that matters to you.
+              </p>
+            </div>
+            <ol className="divide-y divide-[#303030] border-y border-[#303030]">
+              <li className="py-4">
+                <h3 className="font-semibold text-[#F0EDE8]">Tell me what’s on your mind</h3>
+                <p className="mt-1 leading-7 text-[#A5A5A5]">Start with whatever brought you here. You can come with a question or talk it through as we go.</p>
               </li>
-            ))}
-          </ul>
+              <li className="py-4">
+                <h3 className="font-semibold text-[#F0EDE8]">Look at it from another angle</h3>
+                <p className="mt-1 leading-7 text-[#A5A5A5]">I’ll listen, ask questions, and share my perspective on what might be worth exploring.</p>
+              </li>
+              <li className="py-4">
+                <h3 className="font-semibold text-[#F0EDE8]">Choose a next step</h3>
+                <p className="mt-1 leading-7 text-[#A5A5A5]">We’ll focus on one practical thing you can try or reflect on after the call.</p>
+              </li>
+            </ol>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <CTAButton>Book a consultation</CTAButton>
+            <Link to="/faq" className="border-b border-[#A71925] pb-1 text-sm font-semibold text-[#F0EDE8] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              Read the FAQ
+            </Link>
+          </div>
         </Container>
       </section>
     </>
