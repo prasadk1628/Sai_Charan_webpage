@@ -1,3 +1,7 @@
 export default function PaymentInstructions() {
-  return <section><h2>Payment</h2><p>Payment details will be shared after your booking is confirmed.</p></section>
+  return (
+    <p className="text-sm leading-6 text-[#A5A5A5]">
+      I'll confirm availability on WhatsApp and share payment instructions there.
+    </p>
+  )
 }

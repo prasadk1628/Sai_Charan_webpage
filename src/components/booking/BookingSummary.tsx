@@ -7,5 +7,11 @@ type BookingSummaryProps = {
 export default function BookingSummary({ booking }: BookingSummaryProps) {
   if (!booking.service && !booking.date) return null
 
-  return <p>Request: {booking.service || 'Choose a service'}{booking.date && ` on ${booking.date}`}</p>
+  return (
+    <p className="text-sm leading-6 text-[#A5A5A5]">
+      Your request {booking.service && `· ${booking.service}`}
+      {booking.date && ` · ${booking.date}`}
+      {booking.date && booking.time && ` at ${booking.time} IST`}
+    </p>
+  )
 }

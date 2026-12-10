@@ -3,5 +3,6 @@ export type BookingDetails = {
   phone: string
   service: string
   date: string
+  time?: string
   notes: string
 }
