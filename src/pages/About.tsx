@@ -26,7 +26,7 @@ export default function About() {
             </div>
 
             <img
-              src="/images/hero/sai-charan.jpg"
+              src={`${import.meta.env.BASE_URL}images/hero/sai-charan.jpg`}
               alt="Sai Charan"
               className="mx-auto aspect-[4/5] w-full max-w-sm border border-[#303030] object-cover object-top"
             />
