@@ -1,38 +1,6 @@
 import { Link } from 'react-router-dom'
 import Container from '../common/Container'
-
-const areas = [
-  {
-    number: '01',
-    title: 'Mindset',
-    description: 'Explore your thinking patterns and develop a more intentional perspective.',
-  },
-  {
-    number: '02',
-    title: 'Manifestation',
-    description: 'Explore intention, focus and the role of mindset in pursuing your goals.',
-  },
-  {
-    number: '03',
-    title: 'Self-awareness',
-    description: 'Understand your thoughts, reactions and patterns more deeply.',
-  },
-  {
-    number: '04',
-    title: 'Meditation',
-    description: 'Discover practices for stillness, reflection and greater awareness.',
-  },
-  {
-    number: '05',
-    title: 'Relationships',
-    description: 'Reflect on communication, connections and personal boundaries.',
-  },
-  {
-    number: '06',
-    title: 'Spiritual growth',
-    description: 'Explore spirituality and develop a deeper connection with yourself.',
-  },
-]
+import { consultationTopics } from '../../data/services'
 
 export default function ServicesPreview() {
   return (
@@ -54,23 +22,30 @@ export default function ServicesPreview() {
           </p>
         </div>
 
-        <div className="grid gap-px overflow-hidden border border-[#303030] bg-[#303030] sm:grid-cols-2 lg:grid-cols-3">
-          {areas.map((area) => (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {consultationTopics.map((topic) => (
             <article
-              key={area.number}
-              className="bg-[#151515] p-7 transition-colors duration-300 hover:bg-[#202020] sm:p-9"
+              key={topic.title}
+              className="relative overflow-hidden border border-[#303030] bg-[#101010]"
             >
-              <span className="text-sm font-semibold text-[#A71925]">
-                {area.number}
-              </span>
-
-              <h3 className="mt-8 text-xl font-semibold text-[#F0EDE8]">
-                {area.title}
-              </h3>
-
-              <p className="mt-3 text-sm leading-7 text-[#A5A5A5]">
-                {area.description}
-              </p>
+              <div className="absolute inset-x-0 top-0 h-52">
+                <img
+                  src={`/images/services/${encodeURIComponent(topic.image)}`}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101010] via-[#101010]/20 to-black/10" />
+              </div>
+              <div className="relative px-6 pb-6 pt-44 sm:px-7 sm:pb-7">
+                <h3 className="text-xl font-semibold text-[#F0EDE8]">
+                  {topic.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-[#A5A5A5]">
+                  {topic.description}
+                </p>
+              </div>
             </article>
           ))}
         </div>
