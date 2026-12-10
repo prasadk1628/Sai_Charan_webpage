@@ -50,7 +50,7 @@ export default function Hero() {
             <div className="absolute -inset-4 bg-[#A71925]/10 blur-3xl" />
 
             <img
-              src="/images/hero/sai-charan.jpg"
+              src={`${import.meta.env.BASE_URL}images/hero/sai-charan.jpg`}
               alt="Sai Charan - Mindset and Personal Growth Coach"
               className="relative aspect-[4/5] w-full border border-[#383838] object-cover object-top"
             />
