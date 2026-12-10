@@ -7,7 +7,7 @@ export default function ConsultationTopicGrid() {
         <li key={title} className="relative overflow-hidden border border-[#303030] bg-[#101010]">
           <div className="absolute inset-x-0 top-0 h-52">
             <img
-              src={`/images/services/${encodeURIComponent(image)}`}
+              src={`${import.meta.env.BASE_URL}images/services/${encodeURIComponent(image)}`}
               alt=""
               loading="lazy"
               decoding="async"
