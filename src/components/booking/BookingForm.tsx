@@ -4,7 +4,6 @@ import { useWhatsAppBooking } from '../../hooks/useWhatsAppBooking'
 import { getEarliestBookingDate, validateBooking } from '../../lib/validation'
 import type { BookingDetails } from '../../types/booking'
 import BookingSummary from './BookingSummary'
-import PaymentInstructions from './PaymentInstructions'
 
 const emptyBooking: BookingDetails = {
   name: '',
@@ -175,9 +174,9 @@ export default function BookingForm() {
           type="submit"
           className="w-full rounded-sm bg-[#A71925] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C32633] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-          Continue with WhatsApp
+          Request availability on WhatsApp
         </button>
-        <PaymentInstructions />
+        <p className="text-sm leading-6 text-[#A5A5A5]">No payment now. Once I confirm a time on WhatsApp, I’ll send a link to pay the full fee by UPI.</p>
       </div>
     </form>
   )
