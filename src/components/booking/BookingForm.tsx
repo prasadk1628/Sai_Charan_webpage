@@ -1,3 +1,4 @@
+import PaymentInstructions from './PaymentInstructions'
 import { useState, type FormEvent } from 'react'
 import { consultationTopics } from '../../data/services'
 import { useWhatsAppBooking } from '../../hooks/useWhatsAppBooking'
@@ -12,6 +13,7 @@ const emptyBooking: BookingDetails = {
   date: '',
   time: '',
   notes: '',
+  reference: '',
 }
 
 const controlClass = 'min-w-0 w-full rounded-sm border border-[#484848] bg-[#101010] px-3 py-2.5 text-base text-[#F0EDE8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0EDE8] aria-[invalid=true]:border-[#FF969D]'
@@ -69,7 +71,7 @@ export default function BookingForm() {
           Request a session
         </h2>
         <p className="mt-2 text-sm leading-6 text-[#A5A5A5]">
-          Your details will prefill a WhatsApp message for you to review and send.
+          Enter your details, pay by UPI, then send your request on WhatsApp.
         </p>
       </div>
 
@@ -168,6 +170,22 @@ export default function BookingForm() {
       </label>
 
       <BookingSummary booking={booking} />
+      <PaymentInstructions />
+      <label className="grid gap-2 text-sm font-medium">
+        UPI transaction reference (UTR)
+        <input
+          name="reference"
+          required
+          inputMode="numeric"
+          placeholder="12-digit reference"
+          value={booking.reference}
+          onChange={(event) => updateField('reference', event.target.value)}
+          aria-invalid={Boolean(errors.reference)}
+          aria-describedby={errors.reference ? 'booking-reference-error' : undefined}
+          className={controlClass}
+        />
+        {fieldError('reference')}
+      </label>
       {handoffError && <p className="text-sm text-[#FF969D]" role="alert">{handoffError}</p>}
       <div className="space-y-3 border-t border-[#303030] pt-5">
         <button
@@ -176,7 +194,7 @@ export default function BookingForm() {
         >
           Request availability on WhatsApp
         </button>
-        <p className="text-sm leading-6 text-[#A5A5A5]">No payment now. Once I confirm a time on WhatsApp, I’ll send a link to pay the full fee by UPI.</p>
+        <p className="text-sm leading-6 text-[#A5A5A5]">Send the prefilled message so I can verify your payment and check availability. Never share your PIN or OTP.</p>
       </div>
     </form>
   )

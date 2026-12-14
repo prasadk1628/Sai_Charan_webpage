@@ -14,7 +14,7 @@ export const faqs: FAQItem[] = [
   },
   {
     question: 'How is my payment confirmed?',
-    answer: 'Send me a booking request on WhatsApp first. Once we agree on a time, I’ll send a UPI link for the full ₹299 fee. Share the transaction reference in the same chat. I’ll check that I received the payment and confirm your booking.',
+    answer: 'Pay ₹299 by UPI on the booking page, then send your 12-digit transaction reference and preferred time on WhatsApp. I’ll verify the payment and check availability. Your time is only reserved once I confirm it.',
   },
   {
     question: 'Are manifestation results guaranteed?',

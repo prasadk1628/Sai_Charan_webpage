@@ -25,5 +25,9 @@ export function validateBooking(details: BookingDetails): Partial<Record<keyof B
     errors.date = 'Choose today or a future date.'
   }
 
+  if (!/^[0-9]{12}$/.test(details.reference.trim())) {
+    errors.reference = 'Enter the 12-digit UPI reference from your successful payment.'
+  }
+
   return errors
 }

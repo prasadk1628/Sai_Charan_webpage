@@ -1,12 +1,8 @@
-import { useSearchParams } from 'react-router-dom'
-import PaymentInstructions from '../components/booking/PaymentInstructions'
 import { CONSULTATION_FEE } from '../lib/constants'
 import BookingForm from '../components/booking/BookingForm'
 import Container from '../components/common/Container'
 
 export default function Booking() {
-  const [params] = useSearchParams()
-  const payment = params.get("payment") === "1"
   return (
     <section className="border-b border-[#303030] py-14 sm:py-20">
       <Container>
@@ -16,10 +12,10 @@ export default function Booking() {
               One-to-one consultation
             </p>
             <h1 className="mt-5 max-w-xl text-balance text-4xl font-bold leading-none tracking-tight text-[#F0EDE8] sm:text-6xl">
-              {payment ? "CONSULTATION PAYMENT" : "BOOK A CONSULTATION"}<span className="text-[#A71925]">.</span>
+              BOOK A CONSULTATION<span className="text-[#A71925]">.</span>
             </h1>
             <p className="mt-5 max-w-lg leading-7 text-[#A5A5A5]">
-              {payment ? "Pay only after Sai Charan confirms your appointment time on WhatsApp." : "Tell me what’s on your mind. I’ll listen, share my perspective, and help you think through a practical next step."}
+              Pay the full ₹{CONSULTATION_FEE} before I check availability. Your preferred time is only reserved once I confirm it on WhatsApp.
             </p>
             <dl className="mt-7 flex max-w-sm gap-10 border-y border-[#303030] py-5">
               <div>
@@ -36,7 +32,7 @@ export default function Booking() {
               please reach out to a qualified professional.
             </p>
           </div>
-          {payment ? <PaymentInstructions /> : <BookingForm />}
+          <BookingForm />
         </div>
       </Container>
     </section>
